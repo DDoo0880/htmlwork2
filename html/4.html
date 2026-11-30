@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            border:1px solid red;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+
+            /* 한 칸을 넘길 경우 감싸지 않음(nowrap)
+            감싸지 않는다는 것은 border를 글자가 넘쳐나는 것임
+            박스에 글자가 넘쳐나지 않는 줄을 바꾸는 것이 기본값임 */
+            white-space: nowrap;
+            /* 박스를 넘쳐나는 글은 글이 넘쳐나지 않게 숨김(hidden) */
+            overflow: hidden;/* 위의 코드는 한 쌍으로서 자주 활용됨 */
+            /* 기사 내용에서 제목과 글이 있을 경우
+            제목이 길면 넘쳐나는 문제가 발생 */
+            text-overflow: ellipsis;  /* 제목이 길어 넘쳐나면 ...으로 넘쳐난 글자를 표기함 */
+
+        }
+    </style>
+</head>
+<body>
+    <div>
+    죽는 날까지 하늘을 우러러<br>
+    한 점 부끄럼이 없기를,<br>
+    잎새에 이는 바람에도<br>
+    나는 괴로워했다.<br>
+    별을 노래하는 마음으로<br>
+    모든 죽어가는 것을 사랑해야지<br>
+    그리고 나한테 주어진 길을<br>
+    걸어가야겠다.<br>
+    <br>
+    오늘 밤에도 별이 바람에 스치운다.<br>
+    (1941.11.20.)<br>
+    </div>
+</body>
+</html>

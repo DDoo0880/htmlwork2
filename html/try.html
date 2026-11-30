@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        body{
+            margin: 0px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 15px;
+            
+        }
+        .header{
+            background-color: green;
+            color: white;
+            padding: 20px 30px;
+            margin: 0px 0px;
+            font-size: 25px;
+        }
+
+        .main a{
+            padding: 10px 10px;
+            margin: 20px;
+        }
+
+        main{
+            margin: 20px;
+        }
+        .cards{
+            display: flex;
+            gap: 20px;
+        }
+        .card {
+            border: 1px solid black;
+            border-radius: 10px;
+            min-width: 80px;
+            margin: 5px;
+            padding: 10px 20px;
+        }
+
+        button{
+            cursor: pointer;
+            border: none;
+            color: white;
+            background-color: navy;
+        }
+
+        button:hover{
+            opacity: 0.7;
+        }
+
+        .footer > div{
+            margin: 0 auto;
+        }
+
+        .footer{
+            background-color: green;
+            color: white;
+            margin: 0px;
+            padding: 0px 0px;
+            text-align: center;
+        }
+        
+        html, body{
+            min-height:100%;
+        }
+        
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+       
+    </style>
+
+<body>
+    <header class="header">MY COMPANY</header>
+
+    <main class="main">
+        <a>홈</a>
+        <a>공지사항</a>
+        <a>자료실</a>
+        <a>고객센터</a>
+
+    <h3>관리 대시보드</h3>    
+    <div>업무 현황을 확인하는 페이지입니다.</div>
+
+    <section class="cards">
+        <article class="card">
+            <h3>회원수</h3>
+            <h2>1,250명</h2>
+            <button>상세보기</button>
+        </article>
+         <article class="card">
+            <h3>게시글</h3>
+            <h2>350명</h2>
+            <button>상세보기</button>
+        </article>
+         <article class="card">
+            <h3>문의사항</h3>
+            <h2>25건</h2>
+            <button>상세보기</button>
+        </article>
+
+    </section>
+    <div>
+    <h2>회원 검색</h2>
+
+    <input type="text", placeholder="회원이름을 입력하세요">
+
+    <button>검색</button>
+    </main>
+    </div>
+    <footer class="footer">
+        <div>
+        <p>MY COMPANY</p>
+        <p>주소 :서울시 마포구 | 대표전화 :02-123-4567</p>
+        <p>이메일 : contact@mycompany.com</p>
+        <p>@2026 MY COMPANY.All Right Reserve</p>
+    </div>
+    </footer>
+</body>
+</html>

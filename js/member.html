@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+    <main>
+        <style>
+            *{box-sizing: border-box;} 
+        
+
+
+        .wrap{
+            margin: 0 auto;
+            width: 50%;
+        }
+
+        .wrap ul{
+            list-style: none;
+
+        }
+
+        .wrap div{
+            padding: 0px;
+        }
+
+        .wrap .double{
+            position: relative;
+        }
+
+        .wrap #check{
+            position: absolute;
+            right: 11%;
+            width: 15%;
+            height: 20px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+      
+        h3{
+            padding-left: 40px;
+            margin: 0px;
+        }
+
+        p{
+            padding-left: 40px;
+            margin-top: 0px;
+        }
+
+        ul span{
+            font-size: 12px;
+            color: red;
+        }
+
+        ul input{
+            width: 90%;
+            height: 30px;
+            margin-bottom: 15px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+
+        .email>input{
+            width: 43%;
+        }
+        
+        .joincan{
+            margin-left: 15%;
+        }
+
+        .joincan>input{
+            width: 36%;
+                
+        }
+        </style>
+    <div class="wrap">
+        <div>
+        <h3>회원가입</h3>
+        <p>회원이 되어 다양한 혜택을 경험해보세요.</p>
+        </div>
+        <p>
+            <ul>
+                <li class="id">
+                    <label for="id">아이디<span> 사용할 수 없는 아이디입니다.</span></label>
+                </li>
+
+                <li class="double">
+                    <input type="text" name="id" id="id" placeholder=" 아이디 입력(6~20자)">
+                    <input type="button" name="check" id="check" value="중복확인">
+                </li>
+
+                <li class="password">
+                    <label for="password">비밀번호 <span>20자 이내의 비밀번호를 입력해주세요.</span></label>
+                </li>
+
+                <li>
+                    <input type="text" name="password" id="password" placeholder=" 비밀번호 입력(문자, 숫자, 특수문자 포함 8~20자)">
+                </li>
+
+                <li class="again">
+                    <label for="password">비밀번호 확인 <span>비밀번호가 일치하지 않습니다.</span></label>
+                </li>
+
+                <li>    
+                    <input type="text" name="password" id="password" placeholder=" 비밀번호 재입력">
+                </li>
+
+                <li class="name">
+                    <label for="name">이름</label>
+                </li>
+
+                <li>
+                    <input type="text" name="name" id="name" placeholder=" 이름을 입력해주세요.">
+                </li>
+
+                <li class="phone">
+                    <label for="phone">전화번호</label>
+                </li>
+
+                <li>
+                    <input type="text" name="phone" id="phone" placeholder=" 휴대폰 번호 입력('-'제외 11자리 입력)">
+                </li>
+                
+                <li class="email">
+                    <label for="email">이메일 주소</label>
+                </li>
+
+                <li class="email">
+                    <input type="email" name="emailfront" id="emailfront" placeholder=" 이메일 주소">
+                    <label>@</label>
+                    <input type="email" name="emailback" id="emailback" placeholder=" naver.com">
+                </li>
+
+                <li class="birthday">
+                    <label for="birthday">생년월일</label>
+                </li>
+                <li>
+                    <input type="date">
+                </li>
+               
+                <div>
+                <li class="joincan">
+                    <input type="submit" name="join" value="가입하기">
+                    <input type="button" name="cancle" value="가입취소">
+                </li>
+                </div>
+            </ul>
+        </p>
+    </div>
+ </main>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            display: flex;
+            gap: 10px;
+            /* flex-wrap은 하위 태그를 한 줄에 표시 또는 자동 줄 바꿈을 하게함 */
+            flex-wrap: wrap-reverse;
+            flex-direction: row-reverse;
+            
+        }
+
+        .box{
+            min-width: 100px;
+            height: 100px;
+            background-color: lightseagreen;
+            /* 태그안의 글자를 세로, 가로, 중앙 정렬을 위해서는
+            현재 태그를 아래와 같이 설정함 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+    </div>
+</body>
+</html>

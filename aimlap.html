@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIM TRAINER</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #10131c;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    header {
+        padding: 20px;
+        background: #191e2b;
+        border-bottom: 1px solid #30394d;
+    }
+
+    h1 {
+        margin: 0;
+        color: #53e0ff;
+        letter-spacing: 4px;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        padding: 20px;
+    }
+
+    .stat {
+        min-width: 90px;
+    }
+
+    .stat p {
+        color: #8c99ad;
+        margin: 5px;
+    }
+
+    .stat h2 {
+        margin: 5px;
+        color: #53e0ff;
+    }
+
+    #gameArea {
+        width: 850px;
+        height: 480px;
+        max-width: calc(100vw - 30px);
+        margin: 10px auto;
+        background: #1b2231;
+        border: 2px solid #39465e;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        cursor: crosshair;
+    }
+
+    #target {
+        width: 55px;
+        height: 55px;
+        position: absolute;
+        border-radius: 50%;
+        background: #ff4757;
+        border: 5px solid #ff8c96;
+        box-shadow: 0 0 15px #ff4757;
+        cursor: crosshair;
+        display: none;
+    }
+
+    #target::after {
+        content: "";
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        background: white;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .controls {
+        margin: 20px;
+    }
+
+    button {
+        padding: 13px 35px;
+        background: #53e0ff;
+        border: none;
+        border-radius: 6px;
+        color: #10131c;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #22c7ed;
+    }
+
+    #message {
+        color: #53e0ff;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 15px;
+    }
+
+    .guide {
+        color: #8c99ad;
+        font-size: 13px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AIM TRAINER</h1>
+    <p>Improve Your Aim</p>
+</header>
+
+<div class="stats">
+
+    <div class="stat">
+        <p>TIME</p>
+        <h2 id="time">30</h2>
+    </div>
+
+    <div class="stat">
+        <p>SCORE</p>
+        <h2 id="score">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>HITS</p>
+        <h2 id="hits">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>ACCURACY</p>
+        <h2 id="accuracy">0%</h2>
+    </div>
+
+</div>
+
+<div id="gameArea">
+    <div id="target"></div>
+</div>
+
+<div class="controls">
+    <button id="startBtn">GAME START</button>
+</div>
+
+<p id="message">START 버튼을 눌러 게임을 시작하세요!</p>
+
+<p class="guide">
+    마우스로 빨간색 표적을 클릭하세요. 30초 동안 최대한 많이 맞혀 보세요!
+</p>
+
+<script>
+    const gameArea = document.getElementById("gameArea");
+    const target = document.getElementById("target");
+
+    const timeText = document.getElementById("time");
+    const scoreText = document.getElementById("score");
+    const hitsText = document.getElementById("hits");
+    const accuracyText = document.getElementById("accuracy");
+    const message = document.getElementById("message");
+    const startBtn = document.getElementById("startBtn");
+
+    let score = 0;
+    let hits = 0;
+    let shots = 0;
+    let time = 30;
+    let gameRunning = false;
+    let timer;
+
+    // 표적 생성 위치
+    function moveTarget() {
+        const maxX = gameArea.clientWidth - target.offsetWidth;
+        const maxY = gameArea.clientHeight - target.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        target.style.left = x + "px";
+        target.style.top = y + "px";
+    }
+
+    // 게임 시작
+    function startGame() {
+        score = 0;
+        hits = 0;
+        shots = 0;
+        time = 30;
+
+        gameRunning = true;
+
+        scoreText.textContent = score;
+        hitsText.textContent = hits;
+        timeText.textContent = time;
+        accuracyText.textContent = "0%";
+
+        message.textContent = "게임 진행 중!";
+        startBtn.disabled = true;
+        startBtn.textContent = "PLAYING...";
+
+        target.style.display = "block";
+
+        moveTarget();
+
+        clearInterval(timer);
+
+        timer = setInterval(() => {
+            time--;
+
+            timeText.textContent = time;
+
+            if (time <= 0) {
+                endGame();
+            }
+
+        }, 1000);
+    }
+
+    // 표적 클릭
+    target.addEventListener("click", (event) => {
+        if (!gameRunning) return;
+
+        event.stopPropagation();
+
+        shots++;
+        hits++;
+        score += 100;
+
+        updateStats();
+        moveTarget();
+    });
+
+    // 빈 공간 클릭
+    gameArea.addEventListener("click", () => {
+        if (!gameRunning) return;
+
+        shots++;
+        updateStats();
+    });
+
+    // 점수 갱신
+    function updateStats() {
+        scoreText.textContent = score;
+        hitsText.textContent = hits;
+
+        const accuracy = Math.round((hits / shots) * 100);
+
+        accuracyText.textContent = accuracy + "%";
+    }
+
+    // 게임 종료
+    function endGame() {
+        gameRunning = false;
+
+        clearInterval(timer);
+
+        target.style.display = "none";
+
+        startBtn.disabled = false;
+        startBtn.textContent = "PLAY AGAIN";
+
+        message.textContent =
+            "게임 종료! 최종 점수: " + score +
+            "점 / 정확도: " +
+            Math.round((hits / shots) * 100 || 0) + "%";
+    }
+
+    // 시작 버튼
+    startBtn.addEventListener("click", startGame);
+
+</script>
+
+</body>
+</html>

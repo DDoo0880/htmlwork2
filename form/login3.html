@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- get방식일때 페이지가 오류없이 넘어가지만, post방식일때는 처리를 해야문제가 없음 
+    처리= 백엔드 처리-->
+    <form action="login_proc.html" method="get" onsubmit="return confirm()">
+        <label for="">아이디</label>
+        <input type="text" name="id" id="id"><br>
+        <label for="">패스워드</label>
+        <input type="password" name="password" id="password"><br>
+        <input type="submit" value="로그인">
+
+    </form>
+    <script>
+        //유효성 검사:입력값 전체에 대해 확인하는 것
+        //유효성은 빈값여부, 길이가 맞는지, 형식이 맞는지
+        function confirm(){
+            //alert("test");
+            //return false;
+
+            //모든 값을 확인해야 하므로 모든 객체를 먼저 얻는다.
+            const id = document.getElementById("id") 
+            const password = document.getElementById("password")
+            //유효성은 빈값여부, 길이가 맞는지, 형식이 맞는지
+            if(id.value===""){ //아이디 확인
+                alert("아이디가 비어 있습니다.");
+                return false;
+            }
+            if(password.value===""){ //비밀번호 확인
+                alert("비밀번호가 비어 있습니다.");
+                return false;
+            }
+            //아이디의 길이는 5~8자리 사이
+            if(!((id.value.length>=5) && (id.value.length<=8))){ 
+                alert("아이디의 길이를 확인하세요.");
+                return false;
+            }
+            //아이디는 이메일을 사용한다고 가정하면 @가 포함되어야 한다.(형식 검사)
+            if(!id.value.includes("@")){
+                alert("아이디는 이메일 형식이어야 합니다.");
+                return false;
+            }
+            return true; //비어있지 않으면 true로 로그인처리가 뜸
+        }
+    </script>
+</body>
+</html>

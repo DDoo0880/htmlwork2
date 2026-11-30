@@ -1,0 +1,243 @@
+body{
+    background-color: gainsboro;
+    
+}
+.header{
+    background-color: aqua;
+  
+}
+
+.main{
+    background-color:white;
+ 
+}
+
+.footer{
+    background-color: beige;
+    
+}
+
+.footer> p:nth-child(1){margin-top: 0;}
+
+html, body{
+    min-height:100%;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main{
+    flex: 1;
+}
+
+/* header 설정 */
+ .navbar{
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .menu_bar{
+            display: none;
+        }
+        
+        .navbar_menu{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar_icon{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* *{
+            border: 1px solid red;
+        } */
+        
+        .navbar_logo{
+            display: flex;
+            align-items: center; /* 아래의 태그를 세로 중앙 정렬을함 */
+            justify-content: center; /* 아래의 태그를 가로 중앙 정렬을 함 */
+            width: 30%;
+            justify-content: left;
+        }
+
+        /* 폰트 관련 속성은 상속이 일어남 하지만 a태그는 별도 처리*/
+        .navbar{
+            color: white;
+            background-color: rgb(5, 5, 75);
+        }
+/* a태그는 text가 상속되지 않으며 별도로 설정해야한다. a:link, a:puple, a:visit */
+        a{
+            color: white;
+            padding: 12px 8px;
+        }
+
+        body{
+            margin: 0 auto;
+        }
+
+        .fa-accusoft{
+            font-size: 50px;
+        }
+        
+        .navbar_menu > li{
+            padding:12px 8px;
+        }
+
+        .navbar_icon{
+            align-items: center;
+            width: 30%;
+            justify-content: right;
+        }
+
+        .navbar_menu > li:hover{
+            background-color: white;
+            color:rgb(5, 5, 75);
+            border-radius: 10px;
+        }
+
+        /* main 설정 */
+         .main{ 
+            width: 100%; 
+            margin: 0 auto;
+            position: relative;
+            height: 100vh;
+        }   
+
+        .main_wrap{
+            position: absolute;
+            left: 50%;
+        }
+
+        .main_loginwrap{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        /* footer 설정 */
+        .footer{
+            color: white;
+            background-color: rgb(5, 5, 75);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* 로그인 페이지 설정 */
+         body{
+            /* width: fit-content; */
+            width: 50%; 
+            margin: 0 auto;
+        }
+        #wrap{
+            background-color: rgba(120, 112, 112, 0.5);
+            border-radius: 10px;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 10px;
+
+        }
+        #wrap>h3{color: rgb(104, 29, 104, 1);}
+        .loginbox{
+            list-style: none;
+            padding: 0;
+        }
+        .loginbox>li:nth-child(1)>input{
+            width:97%;
+            height: 30px;
+            background-color: gainsboro;
+            border-radius: 5px;
+        }
+
+        .loginbox input[type="password"]{
+            width:97%;
+            height: 30px;
+            background-color: gainsboro;
+            border-radius: 5px;
+        }
+        .loginbox>li{
+            padding-bottom: 10px;
+        }
+        .loginbox input[type="submit"]{
+            width:98%;
+            height: 30px;
+            background-color: rgb(104, 29, 104, 0.8);
+            border-radius: 5px;
+            color: white;
+        }
+        /* 회원가입 설정 */
+        *{box-sizing: border-box;} 
+        
+
+
+        .wrap{
+            margin: 0 auto;
+            width: 50%;
+        }
+
+        .wrap ul{
+            list-style: none;
+
+        }
+
+        .wrap div{
+            padding: 0px;
+        }
+
+        .wrap .double{
+            position: relative;
+        }
+
+        .wrap #check{
+            position: absolute;
+            right: 11%;
+            width: 15%;
+            height: 20px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+      
+        h3{
+            padding-left: 40px;
+            margin: 0px;
+        }
+
+        p{
+            padding-left: 40px;
+            margin-top: 0px;
+        }
+
+        ul span{
+            font-size: 12px;
+            color: red;
+        }
+
+        ul input{
+            width: 90%;
+            height: 30px;
+            margin-bottom: 15px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+
+        .email>input{
+            width: 43%;
+        }
+        
+        .joincan{
+            margin-left: 15%;
+        }
+
+        .joincan>input{
+            width: 36%;
+                
+        }

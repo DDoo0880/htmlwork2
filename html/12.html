@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        body{
+            font-weight: bold;
+            margin: 0px;
+        }
+
+        header{
+            font-weight: 400;
+            font-size: 15px;
+            margin: 0px 0px;
+            padding: 0px 0px;
+            height: 30px;
+            background: #f7f7f7;
+            position: relative;
+        }
+
+        header img{
+            position: absolute;
+            margin: 5px -30px;
+            padding: 0px 0px;
+            height: 15px;
+
+        }
+        header p{
+            padding: 0px 20px;
+            margin: 3px 10px;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex; 
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;  
+        }
+
+        .top{
+            display: flex;
+            list-style: none;
+            color: grey;
+            font-weight: 500; 
+            border-bottom: 1px solid lightgray;
+            padding-top: 7px;
+            font-size: 15px;
+            gap: 15px;
+            height: 35px;
+            justify-content: space-between;
+        }
+
+        .ul li{
+            margin: 10px;
+            
+        }
+
+        .ul1{
+            margin: 3px 0px;
+        }
+
+        .ul2{
+            gap: 7px;
+            flex-direction: row-reverse;
+            padding: 3px 0px;
+        }
+
+        .ul2 i{
+            font-size: 17px;
+            margin: 0px -1px;
+            padding: 0px 2px;
+            
+        }
+
+
+        i{
+            font-size: 25px;
+            color: navy;
+        }
+
+        .ul3{
+            display: block;
+            margin: 5px;
+            padding: 15px;
+            padding-bottom: 0px;
+            line-height: 0px;
+            position: relative;
+            height: 40px;
+        }
+
+        .ul3 li{
+            margin: 10px;
+        }
+
+        .ul3 h3{
+            /* font-weight: 900;
+            -webkit-text-stroke: 0;
+            text-shadow: none; */
+            font-family: 'Pretendard', sans-serif;
+            font-size: 25px;
+            display: inline;
+            padding-left: 90px;
+        } 
+
+        img{
+            position: absolute;
+            width: 90px;
+            height: 30px;
+            margin: 2px -10px;
+        }
+
+        .ul3 .logo{
+            color: #00A3E0;
+            padding-left: 0;
+        }
+
+        .ul3 .logo2{
+            display: flex;
+            
+        }
+
+        .ul3 .excla{
+            padding: 0px;
+        }
+        .ul4{
+            height: 60px;
+            font-size: 22px;
+            gap: 50px;
+            background-color: steelblue;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            /* 글자가 밀리다가 사라짐 */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;  
+        }
+
+
+        input{
+            background-color:white;
+            border: none;
+            width: 300px;
+            height: 50px;
+            border-radius: 40px;
+        }
+
+        html, body{
+             min-height:100%;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+    }   
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://i.namu.wiki/i/IpVSj-BLH7WtjivfEInwSes-HO22iclfabXs6xh5dm8vJ_W5mXV9QTvPoIFFiLC2M4g2p_lQk0zWMgnAw09LXA.svg" alt="">
+        <p>이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+    </header>
+    <div class="top">
+    <ul class="ul1">
+        <li>
+        <li>마포구청</li>
+        <li>보건소</li>
+        <li>평생학습포털</li>
+        <li>동주민센터</li>
+        <li>문화관광</li>
+        <li>마포청년정보</li>
+        <li>교육의 달</li>
+        <li>마포구의회</li>
+        </li>
+    </ul>
+    <ul class="ul2">
+        <li>
+        <li>언어선택</li>
+        <i class="fa-solid fa-globe"></i>
+        <li>마이페이지</li>
+        <i class="fa-solid fa-user"></i>
+        <li>로그인</li>
+        <i class="fa-solid fa-lock"></i>
+        <li>구정소식 문자알림</li>
+        <i class="fa-regular fa-comment"></i>
+        </li>
+    </ul>
+    </div>
+
+    <ul class="ul3">
+        <img src="https://i.namu.wiki/i/_XzquVmBIsgcq6AQmMuLbb71_Ts3pRkdcVDLBE6sLwbvQV6dZm1qinNiF9vLN3pWYnQU7FGgVmT3MiFk2KGNog.svg" alt="">
+        <h3>다시 뛰는</h3><h3 class="logo"> 마포</h3><h3 class="excla">!</h3><h3 class="logo2">함께 하는 미래</h3>
+    </ul>
+
+    <ul class="ul4">
+        <li>전자민원창구</li>
+        <li>소통과 참여</li>
+        <li>열린행정</li>
+        <li>마포구 소개</li>
+        <li>분야별 정보</li>
+        <li>
+        <p class="search-box">
+            <input type="text" name="" id="">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </p>
+        </li>
+    </ul>
+
+    <p></p>
+     <div class="container">
+        <div class="box">
+        <i class="fa-solid fa-wheelchair"></i>
+        <span>사회복지</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>안전마포</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-piggy-bank"></i>
+        <span>일자리/경제</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-people-group"></i>
+        <span>교육/생활체육</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-road"></i>
+        <span>교통주차</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-seedling"></i>
+        <span>환경/재활용</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-building-user"></i>
+        <span>건축/부동산</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-dog"></i>
+        <span>동물복지</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-staff-snake"></i>
+        <span>건강정보</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-children"></i>
+        <span>아동친화도시</span>
+        </div>
+
+        <div class="box">
+        <i class="fa-solid fa-school"></i>
+        <span>베이비시터하우스 어린이집</span>
+        </div>
+    </div>
+    <style>
+       
+        .search-box{
+            position: relative;
+        }
+
+        .search-box input{
+            width: 250px;
+            height: 30px;
+        }
+
+        .search-box i{
+            background-color: white;
+            position: absolute;
+            left:213px;
+            top: 8px;
+        }
+
+       .container{
+            gap: 10px;
+            background-color: white;
+            flex-wrap: wrap;
+            display: flex;
+            min-width: 100px;
+            height: 100px;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .container div{
+            /* border-radius: 20px; */
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 0px solid white;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            width: 150px;
+            height: 150px;
+            text-align: center;
+            font-size: 13px;
+            word-break: keep-all; /* 단어가 끊어서 출력되는 걸 막아줌 */
+            line-height: 1.5;
+
+        }
+        .container div:hover{
+            background-color: steelblue;
+            color: white;
+        }
+
+        .container div i{
+            font-size: 60px;
+            margin: 10px;
+        }
+
+        .container div:hover i{
+            color: white;
+        }
+        
+    </style>
+</body>
+</html>

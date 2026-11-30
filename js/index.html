@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="index.js" defer></script> 
+    <!-- defer는 html 을 먼저 로드시키는 속성임 -->
+    <!-- ajax통신을 할때 문자열로 받은 script는 통신이안된다 -->
+    <!-- Latest compiled and minified CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        header,footer{
+            height: 100px;
+            background-color: navy;
+            color: white;
+        }
+
+        main{
+            height: 500px;
+            background-color: white;
+        }
+
+        header ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+    </style>
+</head>
+<body>
+    <header>    
+        <nav>
+            <ul>
+                <li>홈</li>
+                <li>로그인</li>
+                <li>회원가입</li>
+                <li>게시판</li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">여기는 네비게이션을 클릭할 화면을 위치</main>
+    <footer>홈페이지 정보</footer>
+   
+</body>
+</html>

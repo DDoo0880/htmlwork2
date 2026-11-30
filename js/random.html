@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header,footer{
+            height: 100px;
+            background-color: navy;
+            color: white;
+        }
+
+        main{
+            height: 500px;
+            background-color: white;
+        }
+
+        header ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+    </style>
+</head>
+<body>
+    <header>    
+        <nav>
+            <ul>
+                <li><a href=""></a>홈</li>
+                <li><a href=""></a>로그인</li>
+                <li><a href=""></a>회원가입</li>
+                <li><a href=""></a>게시판</li>
+            </ul>
+        </nav>
+    </header>
+    <main>여기는 네비게이션을 클릭할 화면을 위치</main>
+    <footer>홈페이지 정보</footer>
+    <script>
+        // queryseletor는 아이디 클래스 태그를 선택할 수 있지만 처음 태그만 선택된다.
+        // li=document.querySelector("header li");
+        // console.log(li)
+
+        // document.queryselectorAll은 한개 이상의 모든 태그를 배열(nodelist)로 리턴하는 함수
+        lis=document.querySelectorAll("header li")
+        console.log(lis)
+        /*lis.forEach(element => {
+            console.log(element.textContent)
+        });*/
+
+        //이벤트 등록 //문자열과 funtion을 입력으로 넣음
+        lis.forEach(element => {
+           element.addEventListener("click",function(e){ //1.내가 할 사항(li를 클릭할 때
+                console.log(element.textContent);  // 2. textContent를 확인하고 
+                //console.log(e.target.textContent);
+               
+                const xttp=new XMLHttpRequest(); // 3. ajax통신을 이용하여 TextContent의 값과 일치하는 페이지를 확인하고 로드한 후 
+                xttp.open("GET","/js");
+                xttp.send();
+                
+                // -> responseText의 결과값을 main 태그의 공간에 해당값을 삽입한다.)
+           });
+        });
+</script>
+</body>
+</html>

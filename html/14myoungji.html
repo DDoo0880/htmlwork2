@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .menu_bar{
+            display: none;
+        }
+        
+        .navbar_menu{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar_icon{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* *{
+            border: 1px solid red;
+        } */
+        
+        .navbar_logo{
+            display: flex;
+            align-items: center; /* 아래의 태그를 세로 중앙 정렬을함 */
+            justify-content: center; /* 아래의 태그를 가로 중앙 정렬을 함 */
+            width: 30%;
+            justify-content: left;
+        }
+
+        /* 폰트 관련 속성은 상속이 일어남 하지만 a태그는 별도 처리*/
+        .navbar{
+            color: white;
+            background-color: rgb(36, 36, 84);
+        }
+/* a태그는 text가 상속되지 ㅇ낳으며 별도로 서정해야한다. a:link, a:puple, a:visit */
+        a{
+            color: white;
+            padding: 12px 8px;
+        }
+
+        body{
+            margin: 0 auto;
+        }
+
+        .fa-accusoft{
+            font-size: 50px;
+        }
+        
+        .navbar_menu > li{
+            padding:12px 8px;
+        }
+
+        .navbar_icon{
+            align-items: center;
+            width: 30%;
+            justify-content: right;
+        }
+
+        .navbar_menu > li:hover{
+            background-color: white;
+            color:rgb(5, 5, 75);
+            border-radius: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar_logo">
+        <i class="fa-brands fa-accusoft"></i>
+        <span>MOUNGJI</span>
+        </div>
+        
+        <ul class="navbar_menu">
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li><a href="http://10.11.82.61:9999/261116/board.html">게시판</a></li>
+        </ul>
+
+        <ul class="navbar_icon">
+            <li><i class="fa-solid fa-envelope"></i></li>
+            <li><i class="fa-solid fa-camera"></i></li>
+            <li><i class="fa-solid fa-user-plus"></i></li>
+        </ul>
+        <i class="fa-solid fa-bars menu_bar"></i>
+     </header>
+</body>
+</html>

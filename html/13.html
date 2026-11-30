@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .header div{
+            display: flex;
+            justify-content: space-between;
+        }
+        .header ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+
+        .org-list, .func-list{
+                gap: 10px;
+        }
+            
+        }
+        .logo{
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: 300px;
+            }                
+            
+        .thumbnail{
+            width: 100px;
+            height: auto; 
+            object-fit: cover; /* 이미지의 크기를 알아서 보정 */
+                /* flex-shrink: 0; */
+        }
+        
+        .logo_text{
+            /* border: 1px solid red; */
+            flex: 1;
+            /* min-width: 0; */
+            /* white-space: normal; */
+            /* word-break: break-word; 줄바꿈 규칙 */
+            line-height: 1,5;
+            white-space: pre-line; /* 빈공간일 때 줄바꿈 */
+        }
+
+        .nav ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap:10px;
+            background-color: rgb(35, 35, 200,0.6);
+        }
+            
+        .nav li{
+            padding: 12px 8px;
+            color: white;
+            /* box-sizing: border-box; */
+        }
+
+        .nav li:hover{
+            border-bottom: 5px solid black;
+        }
+
+        .nav li input{
+            border-radius: 30px;
+            width: 200px;
+            height: 30px;
+        }
+
+        .nav li:nth-child(6){
+            border-bottom: none;
+        }
+
+        .nav li:nth-child(6){
+            position: relative;
+        }
+
+        .nav li:nth-child(6) >i{
+            position: absolute;
+            right: 15px;
+            top: 35%;
+            color: black;
+        }
+        /* .nav li:nth-last-child{
+            border-bottom: none;
+        } */
+         *{box-sizing: border-box;}
+
+        .view{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .view>span{
+            min-width: 200px; /* 줄어드는 크기를 고정  */
+            width: 200px;
+            height: 200px;
+            border: 1px solid gray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menubar{
+            visibility: hidden;
+            position: absolute;    
+        }
+        /* 미디어 쿼리보다 아래에 위치한 경우 동작하지 않음 */
+
+          @media(max-width:768px){
+        .org{
+            height: 0px;
+            visibility: hidden; /* 안보이게한다.*/
+        }
+        .header{
+            position: relative;
+        }
+        .menubar{
+            visibility: visible;
+            top: 20px;
+            right: 20px;
+        }
+        }
+    
+    </style>
+</head>
+<body>
+    <header class="header">
+        <i class="fa-solid fa-bars menubar"></i>
+        <div class="org">
+            <ul class="org-list">
+                <li>마포구청</li>
+                <li>보건소</li>
+                <li>평생학습포털</li>
+                <li>동주민센터</li>
+                <li>문화관광</li>
+                <li>마포청년정보</li>
+                <li>교육의 달</li>
+                <li>마포구 의회</li>
+                
+            </ul>
+            <ul class="func-list">
+                <li><i class="fa-solid fa-comment"></i>구정소식 문자알림</li>
+                <li><i class="fa-solid fa-user-lock"></i>로그인</li>
+                <li><i class="fa-solid fa-file"></i>마이페이지</li>
+                <li><i class="fa-solid fa-globe"></i>언어소식</li>
+            </ul>
+            </div>
+
+        <div class="logo">
+            <img class="thumbnail" src="html.img\logo.png" alt="">
+            <span class="logo_text"> 다시뛰는마포! 
+                함께하는미래
+            </span>
+        </div>
+    </header>
+        <main class="main">
+            <nav class="nav">
+                <ul>
+                    <li>전자민원창구</li>
+                    <li>소통과 참여</li>
+                    <li>열린행정</li>
+                    <li>마포구소개</li>
+                    <li>분야별정보</li>
+                    <li><input type="text"><i class="fa-solid fa-magnifying-glass"></i></li>
+                </ul>
+            </nav>
+            <div class="view">
+                <span><i>휠체어</i>사회복지</span>
+                <span><i>사이렌</i>안전마포</span>
+                <span><i>저금통</i>일자리/경제</span>
+                <span><i>여러사람</i>교육/생활체육</span>
+                <span><i>자동차</i>교통/주차</span>
+                <span><i>나무</i>환경/재활용</span>
+                <!-- <span><i>휠체어</i>건축/부동산</span>
+                <span><i>휠체어</i>동물복지</span>
+                <span><i>휠체어</i>건강정보</span>
+                <span><i>휠체어</i>아동친화도시</span>
+                <span><i>휠체어</i>베이비시터하우스</span> -->
+                </div>
+        </main>
+    <footer class="footer"></footer>
+
+</body>
+</html>

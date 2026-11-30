@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/fast-xml-parser@5.12.1/lib/fxp.min.js"></script>
+    <title>Document</title>
+    <style>
+        /* *{border: 1px solid red} */
+        html{
+            min-width: 350px;
+            margin: 0% 30%;
+            
+            
+        }
+
+        
+        .wrap{
+            width: 100%;
+            padding: 10px;
+            margin: 0%;
+            background-color: #e9eaed;
+            box-sizing: border-box;
+            border: 1px solid black;
+        }
+
+    
+        .Contracts{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 70px;
+            background-color: rgb(88, 88, 149);
+            
+        }
+
+        .Contracts h1{
+            margin: 0;
+            color: white;
+        }
+        .Contracts>.add{
+            position: absolute;
+            right: 10px;
+            bottom: 0px;
+            color: white;
+        }
+
+        .search>input{
+            min-width: 300px;
+            height: 15px;
+            margin: 0px 50px;
+            border-bottom: 1px;
+        }
+
+        .list{
+          border: 1px solid black;
+          padding: 0;
+        }
+        
+        .alist{
+            display: flex;
+        }
+
+        .pic{
+            width: 100px;
+        }
+
+        img{
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+            
+        }
+        
+        .info{
+           justify-content: center;
+           width: 90%;
+        }
+
+        .info>span{
+            padding-top: 20px;
+            padding-left: 15px;
+            display: flex;
+        }
+
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;  
+            width: 5%;   
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="gray">
+            <div class="Contracts"><h1>Contacts</h1><i class="add">추가 아이콘</i></div>
+
+            <div class="search"><input type="text">검색창</div>
+        </div>    
+    </div>    
+    <Script>
+        //데이터를 준비(json=xmlHTTPRequest)
+        xhttp=new XMLHttpRequest();
+        xhttp.open("get","/phonebook/phonebook_pigma.xml");
+        xhttp.send();
+        xhttp.onload=function(){
+            data=xhttp.responseText; //수신데이터(json)
+            console.log(data);
+        //xml parse
+        const xml = new DOMParser();//xml을 분석하기 위한 객체 
+        const doc = xml.parseFromString(data,"text/xml"); //xml document
+        console.log("xml분석",doc.getElementsByTagName("name"));
+        console.log("xml분석",doc.getElementsByTagName("name")[0].innerHTML);
+        console.log("xml분석",doc.getElementsByTagName("name")[0].textContent);
+        //let names = doc.getElementsByName("name");
+        //let tels = doc.getElementsByName("tel");
+        //위의 내용처럼 처리하면 변수를 두 개 사용해야 함으로 객체 형태로 한 번에 변환처리
+        //fast-xml-parse라이브러리 확인
+        //const {XMLParser} = require("fast-xml-parse");
+        const parser = new fxp.XMLParser();
+        let obj = parser.parse(data);
+        console.log("xml->json",obj);
+        obj=obj["phonebooks"]["phonebook"];
+        //백 쿼터`를 사용하여 줄바꿈 문자열로 처리하고 해당문자는 phonebooklist의 1개 영역을 구현한 사항임
+        const body= document.querySelector("body");
+        //pb문자열을 5번 반복
+            for(let i=0; i<obj.length; i++){
+                const name=obj[i]["name"];
+                const tel=obj[i]["tel"];
+                console.log(name,tel);
+                    const pb=`
+                        <div class="list">
+                            <div class="alist">
+                                <div class="pic"><img src="https://i.pinimg.com/736x/7c/69/0f/7c690f5d5c99b46120959d1488e17f7b.jpg" alt="사진" width="100px" height="100px"></div>
+                                <div class="info"><span>${name}</span><span>${tel}</span></div>
+                                <div class="arrow"><span>&gt</span></div>
+                            </div>
+                        </div>`
+                body.innerHTML+=pb+"<hr>";
+            } 
+        }
+        
+    </Script>
+</body>
+</html>
