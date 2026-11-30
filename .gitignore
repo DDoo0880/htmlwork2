@@ -1,20 +1,20 @@
-# È¯°æ¼³Á¤ ÆÄÀÏ
+ï»¿# í™˜ê²½ì„¤ì • íŒŒì¼
 .env
 
-#nodejsÆÄÀÏ
+#nodejsíŒŒì¼
 node_modules/
 js/node_modules/
 
-#ºôµå°á°ú¹°
+#ë¹Œë“œê²°ê³¼ë¬¼
 dist/
 build/
 
-#ide¼³Á¤
+#ideì„¤ì •
 .vscode/
 .idea/
 
-#ÆÄÀÌ½ã
+#íŒŒì´ì¬
 venv/
 
-#±âÅ¸¼³Á¤ÆÄÀÏ
+#ê¸°íƒ€ì„¤ì •íŒŒì¼
 config.json
